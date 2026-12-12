@@ -1,0 +1,2290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liftoff — Escape Job Search Gravity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Mona+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DRIBBLE REMIX DESIGN SYSTEM VARIABLES
+       ========================================================================== */
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F7F7F7;
+      --raised: #EDEDED;
+      --text: #000;
+      --muted: #262627;
+      --border: #D1CEDA;
+      --primary: #E62D75;
+      --on-primary: #000;
+      
+      --r-btn: 0px;
+      --r-card: 24px;
+      --r-input: 6px;
+
+      --shadow-card: rgba(18, 22, 25, 0.02) 0 1px 10px 0;
+      --shadow-raised: rgba(6, 3, 24, 0.01) 0 4px 4px 0;
+
+      --font-heading: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-body: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Spacing scale: 8, 12, 16, 24, 32, 48, 64px */
+      --s8: 8px;
+      --s12: 12px;
+      --s16: 16px;
+      --s24: 24px;
+      --s32: 32px;
+      --s48: 48px;
+      --s64: 64px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.75;
+      letter-spacing: 0px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Page container: max-width 1040px, centered, 24px side padding */
+    .app-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding-inline: var(--s24);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s32);
+      padding-bottom: var(--s64);
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION
+       ========================================================================== */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s16);
+      padding-block: var(--s16);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-logo-sq {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--r-btn);
+      background: var(--primary);
+      flex: none;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: var(--s8);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--s8);
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       BUTTON SYSTEM (0px radius, 14px weight 500, padding 10px 16px)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s8);
+      border: 1px solid transparent;
+      border-radius: var(--r-btn);
+      padding: 10px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: border-radius .25s, background .2s, color .2s, border-color .2s;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: #D42369;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface);
+      border-color: var(--text);
+    }
+
+    .btn-ghost.active {
+      background: var(--raised);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       HERO & EYEBROW PILL
+       ========================================================================== */
+    .hero-section {
+      padding-top: var(--s32);
+      display: grid;
+      gap: var(--s24);
+      max-width: 760px;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: max-content;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .eyebrow-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex: none;
+    }
+
+    .hero-heading {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-size: clamp(26px, 5.78cqw, 52px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0px;
+      text-wrap: balance;
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    /* ==========================================================================
+       CARDS & BENTO GRID
+       ========================================================================== */
+    .card-grid {
+      display: grid;
+      gap: var(--s16);
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .card-grid-3 {
+        grid-template-columns: 320px 1fr 280px;
+      }
+    }
+
+    .rx-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: var(--s24);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--s12);
+      align-content: start;
+      transition: border-radius .25s, box-shadow .25s, border-color .25s;
+    }
+
+    .rx-card-featured {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-raised);
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0px;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .label-meta {
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    /* Icon boxes: 36px square, 0 radius, pink icon on 14% pink tint */
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-btn);
+      display: grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      flex: none;
+    }
+
+    .icon-box svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+    }
+
+    /* ==========================================================================
+       MOMENTUM GAUGE CARD (Hero Feature)
+       ========================================================================== */
+    .momentum-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--s12);
+    }
+
+    .gauge-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      display: grid;
+      place-items: center;
+      margin: var(--s8) 0;
+    }
+
+    .gauge-svg {
+      width: 140px;
+      height: 140px;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-track {
+      fill: none;
+      stroke: var(--raised);
+      stroke-width: 10;
+    }
+
+    .gauge-stroke {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 10;
+      stroke-linecap: square;
+      stroke-dasharray: 377;
+      stroke-dashoffset: 75;
+      transition: stroke-dashoffset .5s ease;
+    }
+
+    .gauge-center-text {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-number {
+      font-family: var(--font-code);
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .gauge-unit {
+      font-family: var(--font-code);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       DAILY MISSIONS LIST
+       ========================================================================== */
+    .missions-list {
+      display: grid;
+      gap: var(--s8);
+    }
+
+    .mission-row {
+      display: flex;
+      align-items: center;
+      gap: var(--s12);
+      padding: var(--s8) var(--s12);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-input);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color .2s;
+    }
+
+    .mission-row:hover {
+      border-color: var(--primary);
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      flex: none;
+    }
+
+    .mission-row.completed .check-box {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .check-box svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      stroke: #000;
+      stroke-width: 3;
+    }
+
+    .mission-row.completed .check-box svg {
+      opacity: 1;
+    }
+
+    .mission-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .mission-row.completed .mission-text {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--raised);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: var(--s8);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width .3s ease;
+    }
+
+    /* ==========================================================================
+       TELEMETRY STATS & XP BADGE
+       ========================================================================== */
+    .telemetry-stack {
+      display: grid;
+      gap: var(--s12);
+    }
+
+    .stat-card-inline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--s8);
+    }
+
+    .stat-val {
+      font-family: var(--font-code);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge-pill {
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 3px 10px;
+      background: var(--primary);
+      color: var(--on-primary);
+      width: max-content;
+    }
+
+    /* ==========================================================================
+       TOOLBAR & SEARCH INPUT
+       ========================================================================== */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s16);
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .input-field {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--r-input);
+      padding: var(--s8) var(--s12);
+      font-family: var(--font-body);
+      font-size: 14px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+
+    /* ==========================================================================
+       KANBAN BOARD (Columns on the same grid)
+       ========================================================================== */
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(260px, 1fr));
+      gap: var(--s16);
+      overflow-x: auto;
+      padding-bottom: var(--s16);
+    }
+
+    .kanban-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: var(--s24);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--s12);
+      align-content: start;
+      min-height: 480px;
+      transition: border-color .2s;
+    }
+
+    .kanban-col.drag-over {
+      border-color: var(--primary);
+      background: var(--raised);
+    }
+
+    .col-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--s12);
+    }
+
+    .col-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--s8);
+    }
+
+    .col-title-wrap i {
+      width: 8px;
+      height: 8px;
+      background: var(--text);
+      display: inline-block;
+    }
+
+    .col-add-action {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .col-add-action:hover {
+      color: var(--primary);
+    }
+
+    .cards-zone {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s12);
+      min-height: 120px;
+    }
+
+    /* Job Card inside Column */
+    .job-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-input);
+      padding: var(--s16);
+      display: grid;
+      gap: var(--s8);
+      cursor: grab;
+      user-select: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .job-card:hover {
+      border-color: var(--text);
+      box-shadow: var(--shadow-raised);
+    }
+
+    .job-card:active {
+      cursor: grabbing;
+    }
+
+    .job-card.is-cooling {
+      border-color: #38BDF8;
+      background: #F0F9FF;
+    }
+
+    .cooling-alert {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #E0F2FE;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: var(--font-code);
+      color: #0369A1;
+    }
+
+    .cooling-btn {
+      background: #0284C7;
+      color: #FFF;
+      border: none;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--s8);
+    }
+
+    .company-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .role-title {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .card-actions-mini {
+      display: flex;
+      gap: 4px;
+    }
+
+    .btn-icon-subtle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .btn-icon-subtle:hover {
+      color: var(--primary);
+    }
+
+    .card-notes-preview {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 6px 8px;
+      border-left: 2px solid var(--border);
+    }
+
+    .card-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: var(--s8);
+      font-family: var(--font-code);
+    }
+
+    .card-link-a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .stage-quick-select {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-body);
+      font-size: 11px;
+      padding: 2px 4px;
+      border-radius: var(--r-input);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       ORBIT VIEW (Concentric Rings on Clean Surface)
+       ========================================================================== */
+    .orbit-container {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: var(--s48) var(--s24);
+      box-shadow: var(--shadow-card);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-container.active {
+      display: flex;
+    }
+
+    .orbit-canvas {
+      position: relative;
+      width: 520px;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed var(--border);
+      pointer-events: none;
+    }
+
+    .ring-outer { width: 480px; height: 480px; }
+    .ring-mid { width: 340px; height: 340px; }
+    .ring-inner { width: 200px; height: 200px; }
+
+    .orbit-core {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 12px;
+      text-align: center;
+      z-index: 5;
+      box-shadow: var(--shadow-raised);
+    }
+
+    .orbit-node {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--primary);
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 6;
+      box-shadow: var(--shadow-raised);
+      transition: transform .2s;
+    }
+
+    .orbit-node:hover {
+      transform: scale(1.3);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* ==========================================================================
+       WIN WALL (Gallery on Cards)
+       ========================================================================== */
+    .winwall-container {
+      display: none;
+      flex-direction: column;
+      gap: var(--s24);
+    }
+
+    .winwall-container.active {
+      display: flex;
+    }
+
+    .win-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--s16);
+    }
+
+    /* ==========================================================================
+       MODALS & COMMAND PALETTE (Ctrl+K)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--s24);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+      width: 100%;
+      max-width: 540px;
+      padding: var(--s32);
+      display: grid;
+      gap: var(--s24);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s16);
+    }
+
+    .field-wrap {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field-label {
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cmd-results {
+      max-height: 320px;
+      overflow-y: auto;
+      display: grid;
+      gap: 4px;
+    }
+
+    .cmd-entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--s8) var(--s12);
+      border-radius: var(--r-input);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .cmd-entry:hover {
+      background: var(--surface);
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: var(--s24);
+      right: var(--s24);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s8);
+      z-index: 99999;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background: var(--text);
+      color: var(--bg);
+      padding: var(--s12) var(--s16);
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--r-btn);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      pointer-events: auto;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 10000;
+    }
+
+    /* Accessibility: prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-wrap {
+        padding-inline: var(--s16);
+      }
+      .top-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-tabs {
+        justify-content: center;
+      }
+      .kanban-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+      .kanban-col {
+        min-width: 82vw;
+        max-width: 82vw;
+        scroll-snap-align: center;
+      }
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Clean Particle Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-wrap">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="top-nav" aria-label="Liftoff navigation">
+      <a href="#" class="nav-brand">
+        <span class="brand-logo-sq" aria-hidden="true"></span>
+        <span>Liftoff</span>
+      </a>
+
+      <!-- View Switcher -->
+      <div class="nav-tabs">
+        <button class="btn btn-ghost active" id="tabKanban" data-view="kanban">Board</button>
+        <button class="btn btn-ghost" id="tabOrbit" data-view="orbit">Orbit</button>
+        <button class="btn btn-ghost" id="tabWinwall" data-view="winwall">Win Wall</button>
+      </div>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="cmdPaletteBtn" title="Search or press Ctrl+K">
+          <span>Search</span>
+          <span style="font-family: var(--font-code); font-size: 11px; color: var(--muted);">⌘K</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="weeklyRecapBtn">Weekly Log</button>
+        <button class="btn btn-primary" id="launchAppBtn">+ New Application</button>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-section">
+      <span class="eyebrow-pill">
+        <i aria-hidden="true"></i> Momentum Velocity Tracker
+      </span>
+      <h1 class="hero-heading">Fight job search gravity with daily momentum</h1>
+      <p class="hero-desc">Every application sent, follow-up logged, and interview secured increases your velocity. Inactivity decays momentum—stay in orbit.</p>
+    </header>
+
+    <!-- BENTO OVERVIEW GRID -->
+    <section class="card-grid card-grid-3" aria-label="Telemetry and Momentum">
+      
+      <!-- BENTO 1: MOMENTUM GAUGE CARD (Featured Card with Pink Border) -->
+      <article class="rx-card rx-card-featured momentum-box">
+        <span class="label-meta">Momentum Velocity</span>
+
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 140 140">
+            <circle class="gauge-track" cx="70" cy="70" r="60"></circle>
+            <circle class="gauge-stroke" id="gaugeStroke" cx="70" cy="70" r="60"></circle>
+          </svg>
+          <div class="gauge-center-text">
+            <span class="gauge-number" id="momentumVal">84</span>
+            <span class="gauge-unit">Score / 100</span>
+          </div>
+        </div>
+
+        <span class="badge-pill" id="momentumStatusBadge">Escape Velocity</span>
+        <p style="font-size: 13px; color: var(--muted); margin: 0;">Rises on applications & follow-ups</p>
+      </article>
+
+      <!-- BENTO 2: DAILY MISSIONS (3 Micro-tasks + Streak) -->
+      <article class="rx-card">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: var(--s8);">
+            <span class="icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4"></path><path d="m4.93 4.93 2.83 2.83"></path><path d="M2 12h4"></path><path d="m4.93 19.07 2.83-2.83"></path><path d="M12 22v-4"></path><path d="m19.07 19.07-2.83-2.83"></path><path d="M22 12h-4"></path><path d="m19.07 4.93-2.83 2.83"></path>
+              </svg>
+            </span>
+            <h3 class="card-title">Daily Missions</h3>
+          </div>
+          <span class="eyebrow-pill" id="streakPill"><i aria-hidden="true"></i> <span id="streakCount">6</span> Day Streak</span>
+        </div>
+
+        <div class="missions-list" id="missionsList">
+          <!-- Dynamic Missions -->
+        </div>
+
+        <div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="missionsProgressFill" style="width: 66%;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--muted); font-family: var(--font-code);">
+            <span id="missionsCountText">2 / 3 Completed</span>
+            <span>+8 pts each</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- BENTO 3: TELEMETRY & RESILIENCE XP -->
+      <article class="rx-card telemetry-stack">
+        <div style="display: flex; align-items: center; gap: var(--s8);">
+          <span class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+            </svg>
+          </span>
+          <h3 class="card-title">Flight Telemetry</h3>
+        </div>
+
+        <div class="stat-card-inline">
+          <span class="label-meta">Active In Orbit</span>
+          <span class="stat-val" id="statInOrbit">12</span>
+        </div>
+
+        <div class="stat-card-inline">
+          <span class="label-meta">Response Rate</span>
+          <span class="stat-val" id="statResponseRate">38%</span>
+        </div>
+
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-input); padding: var(--s12);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="label-meta">Resilience XP</span>
+            <span class="badge-pill" id="xpTotalBadge">+145 XP</span>
+          </div>
+          <p style="font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4;">
+            Rejections reframed as orbital telemetry data.
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- TOOLBAR & SEARCH -->
+    <section class="toolbar-row">
+      <div class="search-wrap">
+        <input type="text" id="boardSearchInput" class="input-field" placeholder="Search company, role or mission notes..." />
+      </div>
+
+      <div style="display: flex; gap: var(--s8);">
+        <button class="btn btn-ghost btn-sm" id="filterCoolingBtn">❄️ Cooling Filter</button>
+        <button class="btn btn-ghost btn-sm" id="resetDemoBtn">✨ Reset Demo</button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: KANBAN BOARD -->
+    <main class="kanban-grid" id="kanbanView">
+      
+      <!-- Wishlist -->
+      <section class="kanban-col" data-stage="wishlist" id="col-wishlist">
+        <div class="col-top">
+          <div class="col-title-wrap">
+            <i></i>
+            <h4 class="card-title">Wishlist</h4>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="label-meta" id="count-wishlist">0</span>
+            <button class="col-add-action" data-add-stage="wishlist" title="Add to Wishlist">＋</button>
+          </div>
+        </div>
+        <div class="cards-zone" id="cards-wishlist" data-stage="wishlist"></div>
+      </section>
+
+      <!-- Applied -->
+      <section class="kanban-col" data-stage="applied" id="col-applied">
+        <div class="col-top">
+          <div class="col-title-wrap">
+            <i></i>
+            <h4 class="card-title">Applied</h4>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="label-meta" id="count-applied">0</span>
+            <button class="col-add-action" data-add-stage="applied" title="Add to Applied">＋</button>
+          </div>
+        </div>
+        <div class="cards-zone" id="cards-applied" data-stage="applied"></div>
+      </section>
+
+      <!-- Interview -->
+      <section class="kanban-col" data-stage="interview" id="col-interview">
+        <div class="col-top">
+          <div class="col-title-wrap">
+            <i></i>
+            <h4 class="card-title">Interview</h4>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="label-meta" id="count-interview">0</span>
+            <button class="col-add-action" data-add-stage="interview" title="Add to Interview">＋</button>
+          </div>
+        </div>
+        <div class="cards-zone" id="cards-interview" data-stage="interview"></div>
+      </section>
+
+      <!-- Offer -->
+      <section class="kanban-col" data-stage="offer" id="col-offer">
+        <div class="col-top">
+          <div class="col-title-wrap">
+            <i></i>
+            <h4 class="card-title">Offer</h4>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="label-meta" id="count-offer">0</span>
+            <button class="col-add-action" data-add-stage="offer" title="Add to Offer">＋</button>
+          </div>
+        </div>
+        <div class="cards-zone" id="cards-offer" data-stage="offer"></div>
+      </section>
+
+      <!-- Rejected / XP Gained -->
+      <section class="kanban-col" data-stage="rejected" id="col-rejected">
+        <div class="col-top">
+          <div class="col-title-wrap">
+            <i></i>
+            <h4 class="card-title">XP Gained</h4>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="label-meta" id="count-rejected">0</span>
+            <button class="col-add-action" data-add-stage="rejected" title="Add to XP Gained">＋</button>
+          </div>
+        </div>
+        <div class="cards-zone" id="cards-rejected" data-stage="rejected"></div>
+      </section>
+
+    </main>
+
+    <!-- VIEW 2: ORBIT VIEW -->
+    <section class="orbit-container" id="orbitView">
+      <div class="orbit-canvas" id="orbitCanvas">
+        <div class="orbit-ring ring-outer" title="Wishlist Orbit"></div>
+        <div class="orbit-ring ring-mid" title="Applied Orbit"></div>
+        <div class="orbit-ring ring-inner" title="Interview Orbit"></div>
+
+        <div class="orbit-core" id="orbitCoreOffer">
+          <span>🌟</span>
+          <span id="orbitOfferCount">Offers</span>
+        </div>
+
+        <div id="orbitNodesHolder"></div>
+      </div>
+
+      <div style="display: flex; gap: var(--s24); margin-top: var(--s24); font-size: 13px; color: var(--muted); flex-wrap: wrap; justify-content: center;">
+        <span>• Center: Offers</span>
+        <span>• Inner: Interview</span>
+        <span>• Middle: Applied</span>
+        <span>• Outer: Wishlist</span>
+      </div>
+    </section>
+
+    <!-- VIEW 3: WIN WALL -->
+    <section class="winwall-container" id="winWallView">
+      <div class="rx-card rx-card-featured" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s16);">
+        <div>
+          <h3 class="hero-heading" style="font-size: 28px;">Wall of Wins</h3>
+          <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">Milestones and offers achieved along your journey.</p>
+        </div>
+        <button class="btn btn-primary" id="celebrateAgainBtn">🎉 Fire Celebration</button>
+      </div>
+
+      <div class="win-grid" id="winWallGrid"></div>
+    </section>
+
+  </div>
+
+  <!-- APPLICATION ADD/EDIT MODAL -->
+  <div class="modal-overlay" id="appModalOverlay">
+    <div class="modal-panel">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <h3 class="card-title" id="appModalTitle">New Job Application</h3>
+        <button class="btn-icon-subtle" id="appModalCloseBtn" style="font-size: 18px;">&times;</button>
+      </div>
+
+      <form id="appModalForm" style="display: grid; gap: var(--s16);">
+        <input type="hidden" id="editCardId" />
+
+        <div class="field-grid">
+          <label class="field-wrap">
+            <span class="field-label">Company *</span>
+            <input type="text" id="inpCompany" class="input-field" placeholder="e.g. Stripe, Linear" required />
+          </label>
+          <label class="field-wrap">
+            <span class="field-label">Role Title *</span>
+            <input type="text" id="inpRole" class="input-field" placeholder="e.g. Frontend Engineer" required />
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label class="field-wrap">
+            <span class="field-label">Stage</span>
+            <select id="inpStage" class="input-field">
+              <option value="wishlist">Wishlist</option>
+              <option value="applied">Applied</option>
+              <option value="interview">Interview</option>
+              <option value="offer">Offer</option>
+              <option value="rejected">XP Gained (Rejected)</option>
+            </select>
+          </label>
+          <label class="field-wrap">
+            <span class="field-label">Date</span>
+            <input type="date" id="inpDate" class="input-field" required />
+          </label>
+        </div>
+
+        <label class="field-wrap">
+          <span class="field-label">Post URL</span>
+          <input type="url" id="inpLink" class="input-field" placeholder="https://careers.example.com" />
+        </label>
+
+        <label class="field-wrap">
+          <span class="field-label">Notes & Compensation</span>
+          <textarea id="inpNotes" class="input-field" style="min-height: 80px; resize: vertical;" placeholder="Recruiter contacts, interview rounds..."></textarea>
+        </label>
+
+        <div style="display: flex; justify-content: flex-end; gap: var(--s8); margin-top: var(--s8);">
+          <button type="button" class="btn btn-ghost" id="appModalCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (Ctrl+K) -->
+  <div class="modal-overlay" id="cmdOverlay">
+    <div class="modal-panel" style="max-width: 600px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: var(--s12);">
+        <input type="text" id="cmdSearchInput" class="input-field" placeholder="Type a command or search application..." style="border: none; padding: 0; font-size: 16px;" />
+        <span class="label-meta">ESC to close</span>
+      </div>
+      <div class="cmd-results" id="cmdResultsList"></div>
+    </div>
+  </div>
+
+  <!-- WEEKLY FLIGHT RECAP MODAL -->
+  <div class="modal-overlay" id="recapOverlay">
+    <div class="modal-panel">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <span class="eyebrow-pill"><i aria-hidden="true"></i> Weekly Flight Report</span>
+        <button class="btn-icon-subtle" id="recapCloseBtn" style="font-size: 18px;">&times;</button>
+      </div>
+
+      <h3 class="hero-heading" style="font-size: 26px;">Orbital Progress Log</h3>
+
+      <div class="field-grid">
+        <div class="rx-card" style="padding: var(--s16); text-align: center;">
+          <span class="label-meta">Momentum</span>
+          <span class="stat-val" id="recapScore">84</span>
+        </div>
+        <div class="rx-card" style="padding: var(--s16); text-align: center;">
+          <span class="label-meta">Applications</span>
+          <span class="stat-val" id="recapApps">4</span>
+        </div>
+      </div>
+
+      <p id="recapNarrative" style="font-size: 14px; color: var(--muted); line-height: 1.6; background: var(--surface); padding: var(--s16); border: 1px solid var(--border); border-radius: var(--r-input);">
+        High velocity week! You have maintained your search discipline and expanded your active pipeline.
+      </p>
+
+      <div style="display: flex; justify-content: flex-end; gap: var(--s8);">
+        <button class="btn btn-ghost" id="recapCopyBtn">Copy Log</button>
+        <button class="btn btn-primary" id="recapDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-box" id="toastBox"></div>
+
+  <!-- ==========================================================================
+       LIFTOFF JAVASCRIPT APPLICATION LOGIC
+       ========================================================================== -->
+  <script>
+    (function() {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         STORAGE KEYS & STARTER DATASET
+         ------------------------------------------------------------------------ */
+      const STORAGE_KEY_APPS = 'liftoff_dribbble_apps_v1';
+      const STORAGE_KEY_MISSIONS = 'liftoff_dribbble_missions_v1';
+      const STORAGE_KEY_STREAK = 'liftoff_dribbble_streak_v1';
+      const STORAGE_KEY_BONUS = 'liftoff_dribbble_bonus_v1';
+
+      const STAGES = ['wishlist', 'applied', 'interview', 'offer', 'rejected'];
+
+      const DEMO_APPLICATIONS = [
+        {
+          id: 'card_demo_1',
+          company: 'Linear',
+          role: 'Founding Design Engineer',
+          stage: 'interview',
+          date: getRelativeDateStr(-3),
+          lastTouched: getRelativeDateStr(-1),
+          link: 'https://linear.app/careers',
+          notes: 'Portfolio review round was stellar! Technical design exercise scheduled with Karri.'
+        },
+        {
+          id: 'card_demo_2',
+          company: 'Stripe',
+          role: 'Staff Infrastructure Architect',
+          stage: 'applied',
+          date: getRelativeDateStr(-10),
+          lastTouched: getRelativeDateStr(-10), // Cooling card!
+          link: 'https://stripe.com/jobs',
+          notes: 'Applied via employee referral. Waiting on recruiting team.'
+        },
+        {
+          id: 'card_demo_3',
+          company: 'OpenAI',
+          role: 'Interaction Designer',
+          stage: 'offer',
+          date: getRelativeDateStr(-5),
+          lastTouched: getRelativeDateStr(-1),
+          link: 'https://openai.com/careers',
+          notes: 'Formal offer received! Evaluating team structure and compensation.'
+        },
+        {
+          id: 'card_demo_4',
+          company: 'Vercel',
+          role: 'Senior Next.js Developer',
+          stage: 'interview',
+          date: getRelativeDateStr(-4),
+          lastTouched: getRelativeDateStr(-2),
+          link: 'https://vercel.com/careers',
+          notes: 'Technical screen scheduled. Practice system architecture.'
+        },
+        {
+          id: 'card_demo_5',
+          company: 'Figma',
+          role: 'Product Designer',
+          stage: 'applied',
+          date: getRelativeDateStr(-2),
+          lastTouched: getRelativeDateStr(-2),
+          link: 'https://figma.com/careers',
+          notes: 'Custom cover letter highlighting interactive design tokens.'
+        },
+        {
+          id: 'card_demo_6',
+          company: 'Supabase',
+          role: 'Developer Advocate',
+          stage: 'rejected',
+          date: getRelativeDateStr(-12),
+          lastTouched: getRelativeDateStr(-12),
+          link: 'https://supabase.com/careers',
+          notes: 'Role paused. +35 Resilience XP collected!'
+        },
+        {
+          id: 'card_demo_7',
+          company: 'Cursor',
+          role: 'AI Editor Engineer',
+          stage: 'wishlist',
+          date: getRelativeDateStr(-1),
+          lastTouched: getRelativeDateStr(-1),
+          link: 'https://cursor.com',
+          notes: 'Target company. Prepare personal showcase prototype.'
+        }
+      ];
+
+      const DEFAULT_MISSIONS = [
+        { id: 'm1', label: 'Send 1 new targeted application today', completed: true },
+        { id: 'm2', label: 'Follow up on an untouched cooling card', completed: false },
+        { id: 'm3', label: 'Refine portfolio case study or pitch bullet', completed: true }
+      ];
+
+      /* ------------------------------------------------------------------------
+         STATE
+         ------------------------------------------------------------------------ */
+      let applications = [];
+      let dailyMissions = [];
+      let streakCount = 6;
+      let momentumBonus = 25;
+      let activeView = 'kanban';
+      let activeSearch = '';
+      let filterCoolingOnly = false;
+      let draggedCardId = null;
+
+      /* ------------------------------------------------------------------------
+         DOM REFS
+         ------------------------------------------------------------------------ */
+      const kanbanView = document.getElementById('kanbanView');
+      const orbitView = document.getElementById('orbitView');
+      const winWallView = document.getElementById('winWallView');
+
+      const tabKanban = document.getElementById('tabKanban');
+      const tabOrbit = document.getElementById('tabOrbit');
+      const tabWinwall = document.getElementById('tabWinwall');
+
+      const momentumVal = document.getElementById('momentumVal');
+      const gaugeStroke = document.getElementById('gaugeStroke');
+      const momentumStatusBadge = document.getElementById('momentumStatusBadge');
+
+      const streakCountEl = document.getElementById('streakCount');
+      const missionsListEl = document.getElementById('missionsList');
+      const missionsProgressFill = document.getElementById('missionsProgressFill');
+      const missionsCountText = document.getElementById('missionsCountText');
+
+      const statInOrbit = document.getElementById('statInOrbit');
+      const statResponseRate = document.getElementById('statResponseRate');
+      const xpTotalBadge = document.getElementById('xpTotalBadge');
+
+      const boardSearchInput = document.getElementById('boardSearchInput');
+      const filterCoolingBtn = document.getElementById('filterCoolingBtn');
+      const resetDemoBtn = document.getElementById('resetDemoBtn');
+      const launchAppBtn = document.getElementById('launchAppBtn');
+      const weeklyRecapBtn = document.getElementById('weeklyRecapBtn');
+
+      const appModalOverlay = document.getElementById('appModalOverlay');
+      const appModalTitle = document.getElementById('appModalTitle');
+      const appModalCloseBtn = document.getElementById('appModalCloseBtn');
+      const appModalCancelBtn = document.getElementById('appModalCancelBtn');
+      const appModalForm = document.getElementById('appModalForm');
+      const editCardId = document.getElementById('editCardId');
+      const inpCompany = document.getElementById('inpCompany');
+      const inpRole = document.getElementById('inpRole');
+      const inpStage = document.getElementById('inpStage');
+      const inpDate = document.getElementById('inpDate');
+      const inpLink = document.getElementById('inpLink');
+      const inpNotes = document.getElementById('inpNotes');
+
+      const cmdOverlay = document.getElementById('cmdOverlay');
+      const cmdPaletteBtn = document.getElementById('cmdPaletteBtn');
+      const cmdSearchInput = document.getElementById('cmdSearchInput');
+      const cmdResultsList = document.getElementById('cmdResultsList');
+
+      const recapOverlay = document.getElementById('recapOverlay');
+      const recapCloseBtn = document.getElementById('recapCloseBtn');
+      const recapDoneBtn = document.getElementById('recapDoneBtn');
+      const recapCopyBtn = document.getElementById('recapCopyBtn');
+      const recapScore = document.getElementById('recapScore');
+      const recapApps = document.getElementById('recapApps');
+      const recapNarrative = document.getElementById('recapNarrative');
+
+      const toastBox = document.getElementById('toastBox');
+      const confettiCanvas = document.getElementById('confettiCanvas');
+
+      /* ------------------------------------------------------------------------
+         INIT & STORAGE
+         ------------------------------------------------------------------------ */
+      function init() {
+        loadData();
+        setupListeners();
+        renderAll();
+      }
+
+      function loadData() {
+        try {
+          const rawApps = localStorage.getItem(STORAGE_KEY_APPS);
+          applications = rawApps ? JSON.parse(rawApps) : JSON.parse(JSON.stringify(DEMO_APPLICATIONS));
+
+          const rawMissions = localStorage.getItem(STORAGE_KEY_MISSIONS);
+          dailyMissions = rawMissions ? JSON.parse(rawMissions) : JSON.parse(JSON.stringify(DEFAULT_MISSIONS));
+
+          const rawStreak = localStorage.getItem(STORAGE_KEY_STREAK);
+          if (rawStreak) streakCount = parseInt(rawStreak, 10) || 6;
+
+          const rawBonus = localStorage.getItem(STORAGE_KEY_BONUS);
+          if (rawBonus !== null) momentumBonus = parseInt(rawBonus, 10) || 25;
+        } catch (e) {
+          applications = JSON.parse(JSON.stringify(DEMO_APPLICATIONS));
+          dailyMissions = JSON.parse(JSON.stringify(DEFAULT_MISSIONS));
+        }
+
+        saveApps();
+        saveMissions();
+      }
+
+      function saveApps() {
+        try { localStorage.setItem(STORAGE_KEY_APPS, JSON.stringify(applications)); } catch (e) {}
+      }
+      function saveMissions() {
+        try { localStorage.setItem(STORAGE_KEY_MISSIONS, JSON.stringify(dailyMissions)); } catch (e) {}
+      }
+      function saveBonus() {
+        try { localStorage.setItem(STORAGE_KEY_BONUS, momentumBonus.toString()); } catch (e) {}
+      }
+
+      /* ------------------------------------------------------------------------
+         HELPERS
+         ------------------------------------------------------------------------ */
+      function getTodayStr() {
+        return new Date().toISOString().split('T')[0];
+      }
+
+      function getRelativeDateStr(offsetDays) {
+        return new Date(Date.now() + offsetDays * 86400000).toISOString().split('T')[0];
+      }
+
+      function getDaysUntouched(dateStr) {
+        if (!dateStr) return 0;
+        const target = new Date(dateStr + 'T00:00:00');
+        const diff = Date.now() - target.getTime();
+        return Math.max(0, Math.floor(diff / 86400000));
+      }
+
+      function isCardCooling(card) {
+        if (card.stage === 'offer' || card.stage === 'rejected') return false;
+        return getDaysUntouched(card.lastTouched || card.date) >= 7;
+      }
+
+      function calculateMomentum() {
+        let score = 40;
+        score += applications.filter(a => a.stage === 'applied').length * 4;
+        score += applications.filter(a => a.stage === 'interview').length * 12;
+        score += applications.filter(a => a.stage === 'offer').length * 25;
+        score += applications.filter(a => a.stage === 'rejected').length * 3;
+
+        score += dailyMissions.filter(m => m.completed).length * 8;
+        score -= applications.filter(isCardCooling).length * 5;
+        score += momentumBonus;
+
+        return Math.min(100, Math.max(0, Math.round(score)));
+      }
+
+      /* ------------------------------------------------------------------------
+         RENDER FUNCTIONS
+         ------------------------------------------------------------------------ */
+      function renderAll() {
+        renderMomentum();
+        renderMissions();
+        renderTelemetry();
+        renderKanban();
+        renderOrbit();
+        renderWinWall();
+      }
+
+      function renderMomentum() {
+        const score = calculateMomentum();
+        momentumVal.textContent = score;
+
+        // Circumference for r=60 is 2 * PI * 60 ≈ 376.99
+        const circumference = 2 * Math.PI * 60;
+        const offset = circumference - (score / 100) * circumference;
+        gaugeStroke.style.strokeDasharray = `${circumference}`;
+        gaugeStroke.style.strokeDashoffset = `${offset}`;
+
+        if (score >= 80) {
+          momentumStatusBadge.textContent = 'Escape Velocity';
+        } else if (score >= 50) {
+          momentumStatusBadge.textContent = 'Stable Orbit';
+        } else {
+          momentumStatusBadge.textContent = 'Gravity Decay';
+        }
+      }
+
+      function renderMissions() {
+        streakCountEl.textContent = streakCount;
+        missionsListEl.innerHTML = '';
+
+        dailyMissions.forEach((m, idx) => {
+          const row = document.createElement('div');
+          row.className = `mission-row ${m.completed ? 'completed' : ''}`;
+          row.innerHTML = `
+            <span class="check-box">
+              <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+            </span>
+            <span class="mission-text">${escapeHtml(m.label)}</span>
+          `;
+          row.addEventListener('click', () => {
+            m.completed = !m.completed;
+            momentumBonus += m.completed ? 8 : -8;
+            saveMissions();
+            saveBonus();
+            renderAll();
+            showToast(m.completed ? 'Mission complete! +8 Momentum' : 'Mission unchecked');
+          });
+          missionsListEl.appendChild(row);
+        });
+
+        const completedCount = dailyMissions.filter(m => m.completed).length;
+        const total = dailyMissions.length;
+        missionsProgressFill.style.width = `${Math.round((completedCount / total) * 100)}%`;
+        missionsCountText.textContent = `${completedCount} / ${total} Completed`;
+      }
+
+      function renderTelemetry() {
+        const inOrbit = applications.filter(a => a.stage === 'applied' || a.stage === 'interview').length;
+        statInOrbit.textContent = inOrbit;
+
+        const totalActive = applications.filter(a => a.stage !== 'wishlist').length;
+        const wins = applications.filter(a => a.stage === 'interview' || a.stage === 'offer').length;
+        statResponseRate.textContent = totalActive > 0 ? `${Math.round((wins / totalActive) * 100)}%` : '0%';
+
+        const rejected = applications.filter(a => a.stage === 'rejected').length;
+        xpTotalBadge.textContent = `+${rejected * 35} XP`;
+      }
+
+      function renderKanban() {
+        STAGES.forEach(stage => {
+          const colCardsEl = document.getElementById(`cards-${stage}`);
+          const countEl = document.getElementById(`count-${stage}`);
+          if (!colCardsEl) return;
+
+          colCardsEl.innerHTML = '';
+
+          let stageCards = applications.filter(a => a.stage === stage);
+
+          if (activeSearch.trim()) {
+            const q = activeSearch.toLowerCase();
+            stageCards = stageCards.filter(c => 
+              c.company.toLowerCase().includes(q) ||
+              c.role.toLowerCase().includes(q) ||
+              (c.notes && c.notes.toLowerCase().includes(q))
+            );
+          }
+
+          if (filterCoolingOnly) {
+            stageCards = stageCards.filter(isCardCooling);
+          }
+
+          if (countEl) countEl.textContent = stageCards.length;
+
+          if (stageCards.length === 0) {
+            colCardsEl.innerHTML = `<div style="padding: 24px 8px; text-align: center; color: var(--muted); font-size: 13px;">No cards in sector</div>`;
+            return;
+          }
+
+          stageCards.forEach(card => {
+            const cardEl = createCardElement(card);
+            colCardsEl.appendChild(cardEl);
+          });
+        });
+      }
+
+      function createCardElement(card) {
+        const cooling = isCardCooling(card);
+        const daysUntouched = getDaysUntouched(card.lastTouched || card.date);
+
+        const el = document.createElement('div');
+        el.className = `job-card ${cooling ? 'is-cooling' : ''}`;
+        el.setAttribute('draggable', 'true');
+        el.setAttribute('data-id', card.id);
+
+        const safeLink = card.link ? (card.link.startsWith('http') ? card.link : `https://${card.link}`) : '';
+
+        el.innerHTML = `
+          ${cooling ? `
+            <div class="cooling-alert">
+              <span>Untouched ${daysUntouched}d</span>
+              <button class="cooling-btn" data-nudge="${card.id}">Follow Up</button>
+            </div>
+          ` : ''}
+
+          <div class="card-head">
+            <div>
+              <div class="company-title">${escapeHtml(card.company)}</div>
+              <div class="role-title">${escapeHtml(card.role)}</div>
+            </div>
+            <div class="card-actions-mini">
+              <button class="btn-icon-subtle btn-edit" title="Edit">✎</button>
+              <button class="btn-icon-subtle btn-del" title="Delete">✕</button>
+            </div>
+          </div>
+
+          ${card.stage === 'rejected' ? `<span class="badge-pill">+35 Resilience XP</span>` : ''}
+
+          ${card.notes ? `<div class="card-notes-preview">${escapeHtml(card.notes)}</div>` : ''}
+
+          <div class="card-bottom-row">
+            <span>${card.date || 'Active'}</span>
+            ${safeLink ? `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="card-link-a">Link ↗</a>` : '<span></span>'}
+            <select class="stage-quick-select" data-select-stage="${card.id}">
+              <option value="wishlist" ${card.stage === 'wishlist' ? 'selected' : ''}>Wishlist</option>
+              <option value="applied" ${card.stage === 'applied' ? 'selected' : ''}>Applied</option>
+              <option value="interview" ${card.stage === 'interview' ? 'selected' : ''}>Interview</option>
+              <option value="offer" ${card.stage === 'offer' ? 'selected' : ''}>Offer</option>
+              <option value="rejected" ${card.stage === 'rejected' ? 'selected' : ''}>XP Gained</option>
+            </select>
+          </div>
+        `;
+
+        el.querySelector('.btn-edit').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openEditModal(card.id);
+        });
+
+        el.querySelector('.btn-del').addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteCard(card.id);
+        });
+
+        el.querySelector('.stage-quick-select').addEventListener('change', (e) => {
+          e.stopPropagation();
+          moveCardStage(card.id, e.target.value);
+        });
+
+        const nudgeBtn = el.querySelector('[data-nudge]');
+        if (nudgeBtn) {
+          nudgeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            card.lastTouched = getTodayStr();
+            momentumBonus += 12;
+            const m2 = dailyMissions.find(m => m.id === 'm2');
+            if (m2) m2.completed = true;
+            saveApps();
+            saveBonus();
+            saveMissions();
+            renderAll();
+            showToast(`Follow-up logged for ${card.company}! (+12 pts)`);
+          });
+        }
+
+        el.addEventListener('dragstart', handleDragStart);
+        el.addEventListener('dragend', handleDragEnd);
+
+        return el;
+      }
+
+      /* ------------------------------------------------------------------------
+         DRAG AND DROP
+         ------------------------------------------------------------------------ */
+      function handleDragStart(e) {
+        draggedCardId = this.getAttribute('data-id');
+        e.dataTransfer.setData('text/plain', draggedCardId);
+      }
+
+      function handleDragEnd() {
+        draggedCardId = null;
+        document.querySelectorAll('.kanban-col').forEach(c => c.classList.remove('drag-over'));
+      }
+
+      function setupDragDrop() {
+        document.querySelectorAll('.kanban-col').forEach(col => {
+          col.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            col.classList.add('drag-over');
+          });
+
+          col.addEventListener('dragleave', (e) => {
+            if (!col.contains(e.relatedTarget)) {
+              col.classList.remove('drag-over');
+            }
+          });
+
+          col.addEventListener('drop', (e) => {
+            e.preventDefault();
+            col.classList.remove('drag-over');
+            const targetStage = col.getAttribute('data-stage');
+            const id = e.dataTransfer.getData('text/plain') || draggedCardId;
+            if (id && targetStage) {
+              moveCardStage(id, targetStage);
+            }
+          });
+        });
+      }
+
+      function moveCardStage(id, stage) {
+        const card = applications.find(a => a.id === id);
+        if (!card || card.stage === stage) return;
+
+        card.stage = stage;
+        card.lastTouched = getTodayStr();
+        momentumBonus += 10;
+        saveApps();
+        saveBonus();
+
+        if (stage === 'interview' || stage === 'offer') {
+          triggerConfetti();
+          showToast(`Celebration! Moved ${card.company} to ${capitalize(stage)}!`);
+        } else {
+          showToast(`Moved to ${capitalize(stage)}`);
+        }
+
+        renderAll();
+      }
+
+      function capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+      }
+
+      /* ------------------------------------------------------------------------
+         ORBIT VIEW RENDERING
+         ------------------------------------------------------------------------ */
+      function renderOrbit() {
+        const holder = document.getElementById('orbitNodesHolder');
+        const offerCountEl = document.getElementById('orbitOfferCount');
+        if (!holder) return;
+
+        holder.innerHTML = '';
+        const offers = applications.filter(a => a.stage === 'offer');
+        offerCountEl.textContent = `${offers.length} Offer${offers.length === 1 ? '' : 's'}`;
+
+        const ringConfigs = {
+          interview: { radius: 100 },
+          applied: { radius: 170 },
+          wishlist: { radius: 240 }
+        };
+
+        const center = 260; // 520 / 2
+
+        ['interview', 'applied', 'wishlist'].forEach(stage => {
+          const stageApps = applications.filter(a => a.stage === stage);
+          const count = stageApps.length;
+          const radius = ringConfigs[stage].radius;
+
+          stageApps.forEach((app, idx) => {
+            const angle = (idx / Math.max(1, count)) * 2 * Math.PI - Math.PI / 2;
+            const x = center + radius * Math.cos(angle) - 17;
+            const y = center + radius * Math.sin(angle) - 17;
+
+            const node = document.createElement('div');
+            node.className = 'orbit-node';
+            node.style.left = `${x}px`;
+            node.style.top = `${y}px`;
+            node.title = `${app.company} — ${app.role}`;
+            node.textContent = app.company.substring(0, 2).toUpperCase();
+
+            node.addEventListener('click', () => openEditModal(app.id));
+            holder.appendChild(node);
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         WIN WALL RENDERING
+         ------------------------------------------------------------------------ */
+      function renderWinWall() {
+        const grid = document.getElementById('winWallGrid');
+        if (!grid) return;
+
+        grid.innerHTML = '';
+        const wins = applications.filter(a => a.stage === 'offer' || a.stage === 'interview');
+
+        if (wins.length === 0) {
+          grid.innerHTML = `<div style="grid-column: 1 / -1; padding: 48px; text-align: center; color: var(--muted);">No wins yet. Keep building momentum!</div>`;
+          return;
+        }
+
+        wins.forEach(app => {
+          const isOffer = app.stage === 'offer';
+          const card = document.createElement('div');
+          card.className = `rx-card ${isOffer ? 'rx-card-featured' : ''}`;
+          card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span class="badge-pill">${isOffer ? 'Offer Landed' : 'Interview Round'}</span>
+              <span class="label-meta">${app.date || 'Active'}</span>
+            </div>
+            <div>
+              <h4 class="card-title" style="font-size: 18px;">${escapeHtml(app.company)}</h4>
+              <p style="color: var(--muted); font-size: 14px;">${escapeHtml(app.role)}</p>
+            </div>
+            ${app.notes ? `<p style="font-size: 13px; background: var(--bg); padding: 8px; border: 1px solid var(--border);">${escapeHtml(app.notes)}</p>` : ''}
+            <button class="btn btn-ghost btn-sm btn-win-edit" style="width: 100%;">View Details</button>
+          `;
+
+          card.querySelector('.btn-win-edit').addEventListener('click', () => openEditModal(app.id));
+          grid.appendChild(card);
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         MODAL CARD CRUD
+         ------------------------------------------------------------------------ */
+      function openAddModal(defaultStage = 'applied') {
+        appModalTitle.textContent = 'New Job Application';
+        editCardId.value = '';
+        inpCompany.value = '';
+        inpRole.value = '';
+        inpStage.value = defaultStage;
+        inpDate.value = getTodayStr();
+        inpLink.value = '';
+        inpNotes.value = '';
+
+        appModalOverlay.classList.add('open');
+        setTimeout(() => inpCompany.focus(), 50);
+      }
+
+      function openEditModal(cardId) {
+        const card = applications.find(a => a.id === cardId);
+        if (!card) return;
+
+        appModalTitle.textContent = 'Edit Application';
+        editCardId.value = card.id;
+        inpCompany.value = card.company;
+        inpRole.value = card.role;
+        inpStage.value = card.stage;
+        inpDate.value = card.date || getTodayStr();
+        inpLink.value = card.link || '';
+        inpNotes.value = card.notes || '';
+
+        appModalOverlay.classList.add('open');
+        setTimeout(() => inpCompany.focus(), 50);
+      }
+
+      function closeAppModal() {
+        appModalOverlay.classList.remove('open');
+      }
+
+      function handleAppFormSubmit(e) {
+        e.preventDefault();
+
+        const id = editCardId.value;
+        const company = inpCompany.value.trim();
+        const role = inpRole.value.trim();
+        const stage = inpStage.value;
+        const date = inpDate.value || getTodayStr();
+        const link = inpLink.value.trim();
+        const notes = inpNotes.value.trim();
+
+        if (!company || !role) {
+          showToast('Please provide Company and Role');
+          return;
+        }
+
+        if (!id) {
+          const newApp = {
+            id: 'card_' + Date.now(),
+            company,
+            role,
+            stage,
+            date,
+            lastTouched: getTodayStr(),
+            link,
+            notes
+          };
+          applications.unshift(newApp);
+          momentumBonus += 15;
+          const m1 = dailyMissions.find(m => m.id === 'm1');
+          if (m1) m1.completed = true;
+
+          saveApps();
+          saveBonus();
+          saveMissions();
+
+          if (stage === 'interview' || stage === 'offer') triggerConfetti();
+          showToast(`Added ${company}! (+15 Momentum)`);
+        } else {
+          const card = applications.find(a => a.id === id);
+          if (card) {
+            const oldStage = card.stage;
+            card.company = company;
+            card.role = role;
+            card.stage = stage;
+            card.date = date;
+            card.lastTouched = getTodayStr();
+            card.link = link;
+            card.notes = notes;
+
+            if (oldStage !== stage && (stage === 'interview' || stage === 'offer')) {
+              triggerConfetti();
+            }
+            saveApps();
+            showToast(`Updated ${company}`);
+          }
+        }
+
+        closeAppModal();
+        renderAll();
+      }
+
+      function deleteCard(id) {
+        const card = applications.find(a => a.id === id);
+        if (!card) return;
+
+        if (confirm(`Delete ${card.company}?`)) {
+          applications = applications.filter(a => a.id !== id);
+          saveApps();
+          renderAll();
+          showToast(`Deleted ${card.company}`);
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         COMMAND PALETTE (Ctrl+K)
+         ------------------------------------------------------------------------ */
+      function openCmdPalette() {
+        cmdOverlay.classList.add('open');
+        cmdSearchInput.value = '';
+        renderCmdResults('');
+        setTimeout(() => cmdSearchInput.focus(), 50);
+      }
+
+      function closeCmdPalette() {
+        cmdOverlay.classList.remove('open');
+      }
+
+      function renderCmdResults(query) {
+        cmdResultsList.innerHTML = '';
+        const q = query.toLowerCase().trim();
+
+        const commands = [
+          { label: '+ New Application', act: () => { closeCmdPalette(); openAddModal('applied'); } },
+          { label: 'Switch to Board View', act: () => { switchView('kanban'); closeCmdPalette(); } },
+          { label: 'Switch to Orbit View', act: () => { switchView('orbit'); closeCmdPalette(); } },
+          { label: 'Switch to Win Wall', act: () => { switchView('winwall'); closeCmdPalette(); } },
+          { label: 'View Weekly Flight Log', act: () => { closeCmdPalette(); openRecap(); } },
+          { label: 'Reset to Demo Data', act: () => { closeCmdPalette(); resetDemo(); } }
+        ];
+
+        const matchedCmds = commands.filter(c => !q || c.label.toLowerCase().includes(q));
+        matchedCmds.forEach(c => {
+          const div = document.createElement('div');
+          div.className = 'cmd-entry';
+          div.textContent = c.label;
+          div.addEventListener('click', c.act);
+          cmdResultsList.appendChild(div);
+        });
+
+        const matchedCards = applications.filter(a =>
+          a.company.toLowerCase().includes(q) || a.role.toLowerCase().includes(q)
+        );
+
+        if (matchedCards.length > 0) {
+          const header = document.createElement('div');
+          header.className = 'label-meta';
+          header.style.padding = '8px 12px 4px';
+          header.textContent = 'Applications';
+          cmdResultsList.appendChild(header);
+
+          matchedCards.slice(0, 5).forEach(card => {
+            const div = document.createElement('div');
+            div.className = 'cmd-entry';
+            div.innerHTML = `<span><strong>${escapeHtml(card.company)}</strong> — ${escapeHtml(card.role)}</span><span class="label-meta">${card.stage}</span>`;
+            div.addEventListener('click', () => {
+              closeCmdPalette();
+              openEditModal(card.id);
+            });
+            cmdResultsList.appendChild(div);
+          });
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         WEEKLY RECAP MODAL
+         ------------------------------------------------------------------------ */
+      function openRecap() {
+        recapScore.textContent = calculateMomentum();
+        recapApps.textContent = applications.filter(a => a.stage === 'applied').length;
+        recapOverlay.classList.add('open');
+      }
+
+      function closeRecap() {
+        recapOverlay.classList.remove('open');
+      }
+
+      function copyRecap() {
+        const text = `Liftoff Job Tracker Flight Log:\n• Momentum Score: ${calculateMomentum()}/100\n• Active in Orbit: ${applications.filter(a => a.stage === 'applied').length}\n• Current Streak: ${streakCount} Days\nFighting gravity and landing roles!`;
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Flight Log copied to clipboard!');
+        }).catch(() => {
+          showToast('Log ready to copy');
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         VIEW SWITCHER
+         ------------------------------------------------------------------------ */
+      function switchView(view) {
+        activeView = view;
+        tabKanban.classList.toggle('active', view === 'kanban');
+        tabOrbit.classList.toggle('active', view === 'orbit');
+        tabWinwall.classList.toggle('active', view === 'winwall');
+
+        kanbanView.style.display = view === 'kanban' ? 'grid' : 'none';
+        orbitView.classList.toggle('active', view === 'orbit');
+        winWallView.classList.toggle('active', view === 'winwall');
+
+        if (view === 'orbit') renderOrbit();
+        if (view === 'winwall') renderWinWall();
+      }
+
+      /* ------------------------------------------------------------------------
+         RESET DEMO
+         ------------------------------------------------------------------------ */
+      function resetDemo() {
+        if (confirm('Reset to demo dataset?')) {
+          applications = JSON.parse(JSON.stringify(DEMO_APPLICATIONS));
+          dailyMissions = JSON.parse(JSON.stringify(DEFAULT_MISSIONS));
+          streakCount = 6;
+          momentumBonus = 25;
+          saveApps();
+          saveMissions();
+          saveBonus();
+          renderAll();
+          showToast('Demo dataset restored');
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         TOAST
+         ------------------------------------------------------------------------ */
+      function showToast(msg) {
+        const t = document.createElement('div');
+        t.className = 'toast-msg';
+        t.textContent = msg;
+        toastBox.appendChild(t);
+        setTimeout(() => t.remove(), 2800);
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      /* ------------------------------------------------------------------------
+         CONFETTI (Clean Crisp Color Bursts)
+         ------------------------------------------------------------------------ */
+      let confettiActive = false;
+      let confettiParts = [];
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function triggerConfetti() {
+        resizeConfetti();
+        const colors = ['#E62D75', '#000000', '#D1CEDA', '#FF9902', '#3DFFA2'];
+        for (let i = 0; i < 90; i++) {
+          confettiParts.push({
+            x: window.innerWidth * 0.5,
+            y: window.innerHeight * 0.4,
+            vx: (Math.random() - 0.5) * 18,
+            vy: (Math.random() - 0.8) * 18 - 4,
+            size: Math.random() * 8 + 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            opacity: 1,
+            gravity: 0.45
+          });
+        }
+        if (!confettiActive) {
+          confettiActive = true;
+          runConfetti();
+        }
+      }
+
+      function runConfetti() {
+        const ctx = confettiCanvas.getContext('2d');
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+        for (let i = confettiParts.length - 1; i >= 0; i--) {
+          const p = confettiParts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.opacity -= 0.015;
+
+          if (p.opacity <= 0 || p.y > confettiCanvas.height) {
+            confettiParts.splice(i, 1);
+            continue;
+          }
+
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.opacity;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        }
+
+        if (confettiParts.length > 0) {
+          requestAnimationFrame(runConfetti);
+        } else {
+          confettiActive = false;
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         LISTENERS
+         ------------------------------------------------------------------------ */
+      function setupListeners() {
+        tabKanban.addEventListener('click', () => switchView('kanban'));
+        tabOrbit.addEventListener('click', () => switchView('orbit'));
+        tabWinwall.addEventListener('click', () => switchView('winwall'));
+
+        boardSearchInput.addEventListener('input', (e) => {
+          activeSearch = e.target.value;
+          renderKanban();
+        });
+
+        filterCoolingBtn.addEventListener('click', () => {
+          filterCoolingOnly = !filterCoolingOnly;
+          filterCoolingBtn.classList.toggle('active', filterCoolingOnly);
+          renderKanban();
+          showToast(filterCoolingOnly ? 'Showing cooling cards' : 'Showing all cards');
+        });
+
+        document.querySelectorAll('[data-add-stage]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const st = btn.getAttribute('data-add-stage');
+            openAddModal(st || 'wishlist');
+          });
+        });
+
+        launchAppBtn.addEventListener('click', () => openAddModal('applied'));
+        resetDemoBtn.addEventListener('click', resetDemo);
+        weeklyRecapBtn.addEventListener('click', openRecap);
+
+        const celebrateBtn = document.getElementById('celebrateAgainBtn');
+        if (celebrateBtn) celebrateBtn.addEventListener('click', triggerConfetti);
+
+        appModalCloseBtn.addEventListener('click', closeAppModal);
+        appModalCancelBtn.addEventListener('click', closeAppModal);
+        appModalForm.addEventListener('submit', handleAppFormSubmit);
+        appModalOverlay.addEventListener('click', (e) => {
+          if (e.target === appModalOverlay) closeAppModal();
+        });
+
+        recapCloseBtn.addEventListener('click', closeRecap);
+        recapDoneBtn.addEventListener('click', closeRecap);
+        recapCopyBtn.addEventListener('click', copyRecap);
+        recapOverlay.addEventListener('click', (e) => {
+          if (e.target === recapOverlay) closeRecap();
+        });
+
+        cmdPaletteBtn.addEventListener('click', openCmdPalette);
+        cmdOverlay.addEventListener('click', (e) => {
+          if (e.target === cmdOverlay) closeCmdPalette();
+        });
+        cmdSearchInput.addEventListener('input', (e) => {
+          renderCmdResults(e.target.value);
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (cmdOverlay.classList.contains('open')) closeCmdPalette();
+            else openCmdPalette();
+          } else if (e.key === 'Escape') {
+            closeCmdPalette();
+            closeAppModal();
+            closeRecap();
+          }
+        });
+
+        setupDragDrop();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+  </script>
+</body>
+</html>
